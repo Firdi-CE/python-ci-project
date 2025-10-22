@@ -32,3 +32,9 @@ jobs:
       #step 4 is to run the script
       - name: Run Python script
         run: python analyzer.py
+      #Step 5 upload the summary report as an artifact
+      - name: Upload summary report
+        uses: actions/upload-artifact@v3
+        with:
+          name: blog-performance-report
+          path: summary_report.txt
