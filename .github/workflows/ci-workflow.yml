@@ -1,0 +1,34 @@
+name: Python CI
+
+#Trigger
+on:
+#runs on every push
+  push:
+  #specifically pushes to the main branch
+    branches: [main]
+#jobs
+#a workflow run is made up of one or more jobs
+jobs:
+#for now i'll have just one job and that is "build"
+  build:
+  #i pick the standard choice for virtual machine that is ubuntu
+    runs-on: ubuntu-latest
+    #below is the order on how the job is done
+    steps:
+    #step 1 is to check out the code from the repo
+    #using a pre built official action that is "actions/checkout' to download the code into the runner
+      - uses: actions/checkout@v3
+    #step 2 is to set up the python env
+    #the action chosen would be "actions/setup-python"
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+        #step 3 is to install the necessary python libraries
+        #run keyword executes comman-line commands inside the VM
+      - name: Install dependencies
+        run: pip install pandas
+
+      #step 4 is to run the script
+      - name: Run Python script
+        run: python analyzer.py
